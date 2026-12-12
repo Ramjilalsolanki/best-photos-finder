@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SnapSort AI — Smart Photo Curation &amp; Face Filtering</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <div>
+                <h1>SnapSort AI</h1>
+                <p class="tagline">Smart Blur, Exposure, Scene &amp; Person Face Filtering</p>
+            </div>
+            <button id="clearDbBtn" class="btn btn-danger" type="button">
+                Clear All Photos
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- 1. Upload Box -->
+        <section class="card upload-box">
+            <h2>1. Upload Photos</h2>
+            <p class="help-text">Select or drag multiple images (JPG, PNG, WEBP, BMP) to analyze quality, scene, and faces.</p>
+
+            <div id="dropZone" class="drop-zone">
+                <p><strong>Drag &amp; Drop images here</strong> or click the button below</p>
+                <button id="browseBtn" type="button" class="btn btn-secondary">Choose Files</button>
+                <input
+                    type="file"
+                    id="fileInput"
+                    multiple
+                    accept=".jpg,.jpeg,.png,.webp,.bmp,image/jpeg,image/png,image/webp,image/bmp"
+                    hidden
+                />
+            </div>
+
+            <!-- Selected Files Queue -->
+            <div id="queuePanel" class="queue-bar hidden">
+                <div>
+                    <strong id="queueCountText">0 files selected</strong>
+                    <span id="queueSizeText" class="muted">(0 MB)</span>
+                </div>
+                <div class="btn-group">
+                    <button id="clearQueueBtn" type="button" class="btn btn-secondary">Clear</button>
+                    <button id="uploadBtn" type="button" class="btn btn-primary">Upload &amp; Analyze</button>
+                </div>
+            </div>
+
+            <ul id="stagedFileList" class="file-list"></ul>
+
+            <!-- Status Message -->
+            <div id="statusBanner" class="alert hidden"></div>
+        </section>
+
+        <!-- 2. Filter Controls -->
+        <section class="card filter-box">
+            <h2>2. Filter Results</h2>
+            <div class="filter-grid">
+                <div class="form-group">
+                    <label for="sceneFilter">Scene Type</label>
+                    <select id="sceneFilter">
+                        <option value="All">All Scenes</option>
+                        <option value="Mountains">Mountains</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Wedding/Portrait">Wedding/Portrait</option>
+                        <option value="Party/Night">Party/Night</option>
+                        <option value="General">General</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="orientationFilter">Orientation</label>
+                    <select id="orientationFilter">
+                        <option value="All">All Orientations</option>
+                        <option value="Landscape">Landscape</option>
+                        <option value="Portrait">Portrait</option>
+                        <option value="Square">Square</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="minScoreFilter">
+                        Minimum Score: <strong id="minScoreValue">0</strong> / 100
+                    </label>
+                    <input type="range" id="minScoreFilter" min="0" max="100" step="5" value="0" />
+                </div>
+
+                <div class="form-group checkbox-wrap">
+                    <label>
+                        <input type="checkbox" id="sharpOnlyFilter" />
+                        Show Sharp Photos Only
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <button id="resetFiltersBtn" type="button" class="btn btn-secondary">
+                        Reset Filters
+                    </button>
+                </div>
+            </div>
+
+            <!-- Person Face Search Bar -->
+          <div class="person-filter-bar">
+              <div>
+                  <strong>Find by Person (Face Search):</strong>
+                  <span class="help-text">Upload 1 clear solo photo of a person to find all solo &amp; group photos they appear in.</span>
+              </div>
+              <div class="btn-group" style="align-items: center;">
+                  <label for="faceThresholdInput" style="font-size: 13px;">
+                      Strictness: <strong id="faceThresholdValue">68%</strong>
+                  </label>
+                  <input type="range" id="faceThresholdInput" min="55" max="82" step="2" value="68" />
+                  <button id="personSearchBtn" type="button" class="btn btn-primary">
+                      Upload Person Photo
+                  </button>
+                  <button id="clearPersonFilterBtn" type="button" class="btn btn-secondary hidden">
+                      Clear Person Filter
+                  </button>
+                  <input
+                      type="file"
+                      id="personFileInput"
+                      accept=".jpg,.jpeg,.png,.webp,.bmp,image/jpeg,image/png,image/webp,image/bmp"
+                      hidden
+                  />
+              </div>
+          </div>
+        </section>
+
+        <!-- 3. Gallery & Export Section -->
+        <section class="card gallery-box">
+            <div class="gallery-header">
+                <div>
+                    <h2>3. Filtered Gallery (<span id="ingestedCount">0</span>)</h2>
+                    <p class="muted" id="selectionSummary">0 photos selected for ZIP download</p>
+                </div>
+                <div class="btn-group">
+                    <button id="selectAllFilteredBtn" type="button" class="btn btn-secondary">
+                        Select All
+                    </button>
+                    <button id="deselectAllBtn" type="button" class="btn btn-secondary">
+                        Deselect All
+                    </button>
+                    <button id="exportZipBtn" type="button" class="btn btn-primary" disabled>
+                        Download ZIP (0)
+                    </button>
+                </div>
+            </div>
+
+            <div id="ingestedGrid" class="photo-grid">
+                <p class="empty-msg">No photos uploaded yet. Upload images above to see results.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Simple Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 SnapSort AI | @MBM University</p>
+        </div>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

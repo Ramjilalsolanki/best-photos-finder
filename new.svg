@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  
+  <text x="600" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A" letter-spacing="0.5">DATA PROCESSING FLOWCHART</text>
+  <text x="600" y="56" text-anchor="middle" font-size="13" fill="#475569">Image Upload, Metadata Decoding, Parallel Dual-Scale Processing &amp; Persistence Pipeline</text>
+
+  
+  <text x="97.5" y="193" text-anchor="middle" font-size="11" font-weight="700" fill="#15803D">[ START ]</text>
+  <rect x="20" y="205" width="155" height="110" rx="12" fill="#F0FDF4" stroke="#16A34A" stroke-width="2" filter="url(#shadow)" />
+  <text x="97.5" y="246" text-anchor="middle" font-size="15" font-weight="700" fill="#0F172A">Upload</text>
+  <text x="97.5" y="268" text-anchor="middle" font-size="11" fill="#334155">HTTP Multipart FormData</text>
+  <text x="97.5" y="284" text-anchor="middle" font-size="11" fill="#334155">(Raw Image Input)</text>
+
+  
+  <line x1="175" y1="260" x2="236" y2="260" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="205.5" y="250" text-anchor="middle" font-size="11" fill="#475569">Raw image</text>
+
+  
+  <text x="322.5" y="193" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">[ METADATA DECODING ]</text>
+  <rect x="240" y="205" width="165" height="110" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" filter="url(#shadow)" />
+  <text x="322.5" y="246" text-anchor="middle" font-size="15" font-weight="700" fill="#0F172A">EXIF Decode</text>
+  <text x="322.5" y="268" text-anchor="middle" font-size="11" fill="#334155">Pillow EXIF Extraction</text>
+  <text x="322.5" y="284" text-anchor="middle" font-size="11" fill="#334155">&amp; Metadata Decoding</text>
+
+  
+  <line x1="405" y1="260" x2="476" y2="260" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="440.5" y="238" text-anchor="middle" font-size="10.5" fill="#475569">Decoded Image</text>
+  <text x="440.5" y="251" text-anchor="middle" font-size="10.5" fill="#475569">&amp; Metadata</text>
+
+  
+  <rect x="480" y="228" width="104" height="64" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="2" filter="url(#shadow)" />
+  <text x="532" y="256" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Dual-Scale</text>
+  <text x="532" y="274" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Resize</text>
+
+  
+  <path d="M 532 228 L 532 175 Q 532 165 542 165 L 575 165" fill="none" stroke="#475569" stroke-width="2" />
+  <rect x="575" y="151" width="96" height="28" rx="14" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.5" />
+  <text x="623" y="169" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6B21A8">1280px Scale</text>
+  <line x1="671" y1="165" x2="706" y2="165" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  <path d="M 532 292 L 532 345 Q 532 355 542 355 L 575 355" fill="none" stroke="#475569" stroke-width="2" />
+  <rect x="575" y="341" width="96" height="28" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" />
+  <text x="623" y="359" text-anchor="middle" font-size="11.5" font-weight="700" fill="#115E59">800x600 Scale</text>
+  <line x1="671" y1="355" x2="706" y2="355" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" />
+
+  
+  <text x="825" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="#7E22CE">[ 1280px FACE PROCESSING ]</text>
+  <rect x="710" y="110" width="230" height="110" rx="12" fill="#FAF5FF" stroke="#9333EA" stroke-width="2" filter="url(#shadow)" />
+  <text x="825" y="146" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">RetinaFace + Facenet512</text>
+  <text x="825" y="168" text-anchor="middle" font-size="11" fill="#334155">Face Detection, Alignment &amp;</text>
+  <text x="825" y="184" text-anchor="middle" font-size="11" fill="#334155">512-D Face Embeddings</text>
+  <text x="825" y="200" text-anchor="middle" font-size="11" fill="#334155">(DeepFace / YuNet)</text>
+
+  
+  <text x="825" y="288" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">[ 800x600 QUALITY &amp; ANALYTICS ]</text>
+  <rect x="710" y="300" width="230" height="110" rx="12" fill="#F0FDFA" stroke="#0D9488" stroke-width="2" filter="url(#shadow)" />
+  <text x="825" y="332" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">Laplacian + Histogram +</text>
+  <text x="825" y="350" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">ConvNeXt + Thumbnail</text>
+  <text x="825" y="372" text-anchor="middle" font-size="11" fill="#334155">Sharpness, Exposure Histogram,</text>
+  <text x="825" y="388" text-anchor="middle" font-size="11" fill="#334155">Scene Classification &amp; Thumbs</text>
+
+  
+  <path d="M 940 165 L 965 165 Q 975 165 975 175 L 975 238 Q 975 248 985 248 L 1006 248" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="975" y="152" text-anchor="middle" font-size="10.5" fill="#475569">Face vectors</text>
+
+  <path d="M 940 355 L 965 355 Q 975 355 975 345 L 975 282 Q 975 272 985 272 L 1006 272" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="975" y="374" text-anchor="middle" font-size="10.5" fill="#475569">Metrics &amp; thumbs</text>
+
+  
+  <text x="1095" y="193" text-anchor="middle" font-size="11" font-weight="700" fill="#C2410C">[ PERSISTENCE ]</text>
+  <rect x="1010" y="205" width="170" height="110" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2" filter="url(#shadow)" />
+  <text x="1095" y="242" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">SQLite (photos.db)</text>
+  <text x="1095" y="264" text-anchor="middle" font-size="11" fill="#334155">photos + photo_faces</text>
+  <text x="1095" y="282" text-anchor="middle" font-size="11" fill="#334155">Local Storage:</text>
+  <text x="1095" y="298" text-anchor="middle" font-size="11" fill="#334155">uploads/ &amp; thumbs/</text>
+</svg>
